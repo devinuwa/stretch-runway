@@ -124,7 +124,7 @@ async function askExecute(plan: Plan): Promise<ExecuteResponse> {
   const fixture = structuredClone(askDemoExecute) as ExecuteResponse;
   if ("tool_calls" in plan) {
     for (const tc of plan.tool_calls) {
-      if (!fixture.results.some((r: any) => r.tool === tc.tool)) {
+      if (!fixture.results.some((r) => r.tool === tc.tool)) {
         throw new ApiError(422, { code: "invalid_request", message: `unknown tool: ${tc.tool}`, fallback: null });
       }
     }
